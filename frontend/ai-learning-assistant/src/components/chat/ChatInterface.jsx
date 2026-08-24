@@ -3,7 +3,7 @@ import { Send, MessageSquare } from "lucide-react";
 import { useParams } from "react-router-dom";
 import aiService from "../../services/aiService";
 import Spinner from "../../components/common/Spinner";
-import MarkdownRenderer from "../common/MarkdownRenderer";
+import MarkdownRenderer from "../../components/common/MarkdownRenderer";
 
 const ChatInterface = () => {
   const { id: documentId } = useParams();
