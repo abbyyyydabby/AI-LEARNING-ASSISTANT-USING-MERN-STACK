@@ -32,15 +32,15 @@ if (!title) {
 }
 
 // Construct the URL for the uploaded file
-const baseUrl = `http://localhost:${process.env.PORT || 8000}`;
-const fileUrl = `${baseUrl}/uploads/documents/${req.file.filename}`;
+// Store a relative path — the frontend builds the full URL
+const filePath = `/uploads/documents/${req.file.filename}`;
 
 // Create document record
 const document = await Document.create({
   userId: req.user._id,
   title,
   fileName: req.file.originalname,
-  filePath: fileUrl, // Store the URL instead of the local path
+  filePath: filePath,
   fileSize: req.file.size,
   status: 'processing'
 });
